@@ -25,7 +25,7 @@ print(f"Status Topic: {status_topic}")
 # --- Hardware Setup ---
 
 # Output: chosen output pin is 32
-led_pin_num = 14
+led_pin_num = 21
 led = machine.Pin(led_pin_num, machine.Pin.OUT)
 led.off() # Start with the LED off
 print(f"LED configured on Pin {led_pin_num}")
@@ -39,11 +39,11 @@ def handle_incoming_message(topic, msg):
     
     if command == "ON":
         led.on()  # Turn the physical LED ON
-        mqtt_client.publish(status_topic, "on".encode())
+        mqtt_client.publish(status_topic, "ON".encode())
         print("Action: LED Turned ON")
     elif command == "OFF":
         led.off() # Turn the physical LED OFF
-        mqtt_client.publish(status_topic, "off".encode())
+        mqtt_client.publish(status_topic, "OFF".encode())
         print("Action: LED Turned OFF")
     else:
         print(f"Action: Unknown command '{command}' ignored.")
