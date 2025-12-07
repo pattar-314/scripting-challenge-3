@@ -1,0 +1,1 @@
+This project is to set up a temp/humidity sensor to read environmental conditions and once you hook up the dht11 sensor and the screen correctly all you should need to do is put wifi information in and run the file and it should output the sensor reading and publish mqtt messages to the hive with the information as well.
